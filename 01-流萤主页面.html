@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流萤简介</title>
+    <link rel="stylesheet" href="./01-word.css">
+    <link rel="stylesheet" href="./01-color.css">
+</head>
+<body>
+    <h1>流萤</h1>
+    <hr style="color: aqua;">
+    <p>火，毁灭<br>格拉默铁骑的余烬。她以星核猎手萨姆之名，践行“飞萤扑火，向死而生”的死志,求索着<ins><em><strong>生命的意义</strong></em></ins></p>
+    <div class="center"><img src="./photograph/firefly01.jpg" title="鸢尾花的艺者" width="600" height="800" class="photo"></div>
+    <br>
+    <div class="center"><a href="./01-流萤技能展示.html" class="none"> <strong class="mouth">技能展示</strong></a></div>
+    <audio src="./media/使一颗心免于哀伤.mp3"  loop></audio>
+    <!-- <video src="./media/使一颗心免于哀伤MV.mkv" controls></video> -->
+     <script>
+        const photoDatas = [
+            {url:'./photograph/firefly01.jpg'},
+            {url:'./photograph/firefly02.jpg'},
+            {url:'./photograph/firefly03.jpg'}
+        ]
+        const photo = document.querySelector('.photo')
+        let i=0;
+        function photoswitch(){
+            i++
+            photo.src = photoDatas[i].url
+            if(i == 2){
+                i = -1
+            }
+        }
+        setInterval(photoswitch,1000)
+     </script>
+</body>
+</html>

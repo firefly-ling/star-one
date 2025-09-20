@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>学生党员管理系统-管理员登录</title>
+</head>
+<body>
+    <form id="loginform">
+        <div>
+            <label for="username">用户名：</label><input type="text" id="username" placeholder="请输入用户名" value="">
+        </div>
+        <div>
+            <label for="password">密码：</label><input type="password" id="password" placeholder="请输入密码" value="">
+        </div>
+        <button id="login">登录</button>
+    </form>
+    <script>
+        const administrator = {
+            Username1 : 'lingyicheng',
+            Password1 : 'lyc0618'
+        }
+        localStorage.setItem('administrator',JSON.stringify(administrator))
+        const Data = JSON.parse(localStorage.getItem('administrator'))
+        const {Username1,Password1} = Data
+        const logining = document.querySelector('#loginform')
+        logining.addEventListener('submit',function(e){
+            e.preventDefault();
+            const username1 = document.querySelector('#username').value
+            const password1 = document.querySelector('#password').value
+            if(username1 === Username1 && password1 === Password1){
+                location.href = './01-角色选择界面.html'
+            }else{
+                alert('用户名或密码错误')
+            }
+        })
+    </script>
+</body>
+</html>
